@@ -796,14 +796,24 @@ hr {
   }
 
   .site-nav__mobile summary {
+    align-items: center;
     color: var(--text);
     cursor: pointer;
+    display: flex;
+    font-weight: 600;
+    justify-content: space-between;
     list-style: none;
-    padding: 0.7rem 1rem;
+    padding: 0.75rem 1.25rem;
   }
 
-  .site-nav__mobile summary::-webkit-details-marker {
-    display: none;
+  .site-nav__mobile summary svg {
+    height: 1.25rem;
+    transition: transform 0.2s ease;
+    width: 1.25rem;
+  }
+
+  .site-nav__mobile details[open] summary svg {
+    transform: rotate(180deg);
   }
 
   .site-nav__mobile ul {

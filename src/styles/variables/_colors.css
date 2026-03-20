@@ -1,39 +1,25 @@
 :where(:root) {
-  --gray-0: #fff;
-  --gray-1: #eaeaea;
-  --gray-2: #d4d4d4;
-  --gray-3: #bfbfbf;
-  --gray-4: #aaa;
-  --gray-5: #949494;
-  --gray-6: #7f7f7f;
-  --gray-7: #6a6a6a;
-  --gray-8: #555;
-  --gray-9: #404040;
-  --gray-10: #2a2a2a;
-  --gray-11: #151515;
-  --gray-12: #000;
+  --bg: oklch(12% 0.01 45deg);
+  --surface: oklch(18% 0.015 45deg);
+  --surface-2: oklch(22% 0.02 45deg);
+  --surface-3: oklch(26% 0.025 45deg);
+  --text: oklch(96% 0.01 45deg);
+  --muted: oklch(80% 0.01 45deg);
+  --soft: oklch(65% 0.01 45deg);
+  --line: oklch(100% 0 0deg / 12%);
+  --line-strong: oklch(100% 0 0deg / 22%);
+  --accent: oklch(70% 0.18 45deg);
+  --accent-soft: oklch(80% 0.12 45deg);
+  --success: oklch(85% 0.15 150deg);
 
-  --blue-light: #e8f4fd;
-  --blue-dark: #3b82f6;
-
-  --green-light: #e8fce9;
-  --green-dark: #10b981;
-
-  --yellow-light: #fef9e7;
-  --yellow-dark: #fbbf24;
-
-  --orange-light: #fef3e7;
-  --orange-dark: #f97316;
-
-  --red-light: #fee8e8;
-  --red-dark: #ef4444;
-
-  --purple-light: #f3e8ff;
-  --purple-dark: #a855f7;
-
-  --pink-light: #fde8f2;
-  --pink-dark: #ec4899;
-
-  --cyan-light: #e8fffe;
-  --cyan-dark: #06b6d4;
+  /* Semantic mappings for generic building blocks */
+  --color-bg: var(--bg);
+  --color-bg-surface: var(--surface);
+  --color-bg-accent: var(--surface-2);
+  --color-bg-highlight: oklch(70% 0.18 45deg / 15%);
+  --color-brand: var(--accent);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--muted);
 }

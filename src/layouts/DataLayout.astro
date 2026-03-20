@@ -36,22 +36,22 @@ const {
         <h1>{title}</h1>
         <p class="lead">{summary || description}</p>
       </div>
-      <div class="data-kpis">
+      <dl class="data-kpis">
         <div class="metric">
-          <span class="metric__value">{galaxy_name || "Archive record"}</span>
-          <span class="metric__label">Target</span>
+          <dt class="metric__label">Target</dt>
+          <dd class="metric__value">{galaxy_name || "Archive record"}</dd>
         </div>
         <div class="metric">
-          <span class="metric__value">
+          <dt class="metric__label">Distance from Earth</dt>
+          <dd class="metric__value">
             {distance_ly ? `${distance_ly.toLocaleString()} ly` : "—"}
-          </span>
-          <span class="metric__label">Distance from Earth</span>
+          </dd>
         </div>
         <div class="metric">
-          <span class="metric__value">{light_matter_ratio}:1</span>
-          <span class="metric__label">Dark to light ratio used in the archive diagram</span>
+          <dt class="metric__label">Dark to light ratio used in the archive diagram</dt>
+          <dd class="metric__value">{light_matter_ratio}:1</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 

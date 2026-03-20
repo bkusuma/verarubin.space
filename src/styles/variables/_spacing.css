@@ -1,24 +1,21 @@
 :where(:root) {
-  --spacing-none: 0;
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
-  --spacing-2xl: 3rem;
-  --spacing-3xl: 4rem;
-  --spacing-4xl: 5rem;
-  --spacing-5xl: 6rem;
-  --spacing-6xl: 7rem;
+  --space-1: 0.35rem;
+  --space-2: 0.6rem;
+  --space-3: 0.9rem;
+  --space-4: 1.2rem;
+  --space-5: 1.65rem;
+  --space-6: 2.2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
 
-  --spacing-em-xs: 0.25em;
-  --spacing-em-sm: 0.5em;
-  --spacing-em-md: 1em;
-  --spacing-em-lg: 1.5em;
-  --spacing-em-xl: 2em;
-  --spacing-em-2xl: 3em;
-  --spacing-em-3xl: 4em;
-  --spacing-em-4xl: 5em;
-  --spacing-em-5xl: 6em;
-  --spacing-em-6xl: 7em;
+  --spacing-xs: var(--space-1);
+  --spacing-sm: var(--space-2);
+  --spacing-md: var(--space-4);
+  --spacing-lg: var(--space-5);
+  --spacing-xl: var(--space-6);
+  --spacing-2xl: var(--space-7);
+  --spacing-3xl: var(--space-8);
+
+  --max: 72rem;
+  --max-wide: 92rem;
 }

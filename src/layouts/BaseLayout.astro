@@ -1,103 +1,151 @@
 ---
-import StructuredData from "@components/utils/StructuredData.astro";
-import seoData from "@data/seo.json";
+import crypto from "node:crypto";
+import site from "@data/seo.json";
 import "@styles/style.css";
-import { SEO } from "astro-seo";
 
 export interface Props {
   title: string;
-  description?: string | null;
-  keywords?: string[] | null;
-  image?: string | null;
-  canonical?: string | null;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const props = Astro.props;
-const formattedTitle = seoData.titleFormat.replace("{title}", props.title);
-const pageDescription = props.description || seoData.description;
-const pageImage = props.image || seoData.logoSource;
+const {
+  title,
+  description = site.description,
+  image = site.logoSource,
+  canonical,
+  structuredData = [],
+} = Astro.props;
+
+const formattedTitle = site.titleFormat.replace("{title}", title);
+const canonicalUrl = new URL(canonical || Astro.url.pathname, site.url).toString();
+const imageUrl = image.startsWith("http") ? image : new URL(image, site.url).toString();
+const structuredDataArray = Array.isArray(structuredData) ? structuredData : [structuredData];
+const baseStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.author.name,
+    jobTitle: site.author.role,
+    sameAs: [site.author.github, site.author.linkedin],
+  },
+  ...structuredDataArray,
+];
+const structuredDataJson = JSON.stringify(baseStructuredData);
+const structuredDataHash = crypto.createHash("sha256").update(structuredDataJson).digest("base64");
+const csp = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "connect-src 'self'",
+  "font-src 'self' data:",
+  "img-src 'self' data: https:",
+  "media-src 'self' https:",
+  "manifest-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'sha256-${structuredDataHash}'`,
+  "upgrade-insecure-requests",
+].join("; ");
 ---
 
 <!doctype html>
-<html
-  lang="en"
-  data-theme="light"
->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon.svg"
+    <meta
+      http-equiv="Content-Security-Policy"
+      content={csp}
     />
     <meta
       name="generator"
       content={Astro.generator}
     />
-    <style is:inline>
-      @layer reset, base, components, page-sections, utils, overrides;
-    </style>
-
-    {
-      import.meta.env.DEV ? (
-        <script
-          type="module"
-          src="/@vite/client"
-        />
-      ) : null
-    }
-
-    <script>
-      if (window.inEditorMode) {
-        import("../../live-editing");
-      }
-    </script>
-
-    <SEO
-      title={formattedTitle}
-      description={pageDescription}
-      openGraph={{
-        basic: {
-          title: formattedTitle,
-          type: "website",
-          image: pageImage,
-        },
-        optional: {
-          description: pageDescription,
-        },
-      }}
-      extend={{
-        link: [
-          {
-            rel: "canonical",
-            href: props.canonical || Astro.url.href,
-          },
-        ],
-      }}
+    <meta
+      name="description"
+      content={description}
     />
-
-    <StructuredData site={seoData} />
-
+    <meta
+      name="theme-color"
+      content="#020205"
+    />
+    <link
+      rel="canonical"
+      href={canonicalUrl}
+    />
+    <link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="manifest"
+      href="/site.webmanifest"
+    />
     <link
       rel="sitemap"
-      type="application/xml"
-      title="Sitemap"
       href="/sitemap-index.xml"
     />
+    <title>{formattedTitle}</title>
 
+    <meta
+      property="og:title"
+      content={formattedTitle}
+    />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:url"
+      content={canonicalUrl}
+    />
+    <meta
+      property="og:image"
+      content={imageUrl}
+    />
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+    <meta
+      name="twitter:title"
+      content={formattedTitle}
+    />
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+    <meta
+      name="twitter:image"
+      content={imageUrl}
+    />
+
+    <script
+      type="application/ld+json"
+      set:html={structuredDataJson}
+    />
     <slot name="head" />
   </head>
   <body>
-    <div>
-      <slot />
-    </div>
-    <script>
-      import "@choctawnationofoklahoma/lite-vimeo";
-      import "@justinribeiro/lite-youtube";
-    </script>
+    <slot />
   </body>
 </html>

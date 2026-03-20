@@ -1,0 +1,340 @@
+---
+import Citation from "@components/archive/citation/Citation.astro";
+import SpectrometerChart from "@components/archive/spectrometer-chart/SpectrometerChart.astro";
+import Page from "@layouts/Page.astro";
+import portrait from "@assets/images/vera-rubin-public-domain.png";
+import site from "@data/seo.json";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+const biographyEntries = (await getCollection("biography")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const dataEntries = (await getCollection("data_logs")).sort((a, b) => a.data.order - b.data.order);
+
+const introReferences = [
+  {
+    label: "Library of Congress: Vera C. Rubin Papers",
+    url: "https://findingaids.loc.gov/repositories/19/resources/6107",
+    publisher: "Library of Congress",
+    note: "Career summary and institutional record.",
+  },
+  {
+    label: "Rubin and Ford 1970 ADS abstract",
+    url: "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract",
+    publisher: "SAO/NASA ADS",
+    note: "M31 spectra and mass growth to 24 kpc.",
+  },
+  {
+    label: "Rubin Observatory: Who was Vera Rubin?",
+    url: "https://rubinobservatory.org/about/vera-rubin",
+    publisher: "Rubin Observatory",
+    note: "Official legacy summary.",
+  },
+];
+
+const barrierReferences = [
+  {
+    label: "Library of Congress: Vera C. Rubin Papers",
+    url: "https://findingaids.loc.gov/repositories/19/resources/6107",
+    publisher: "Library of Congress",
+    note: "Palomar access and Cosmos Club note.",
+  },
+  {
+    label: "Remembering Vera Rubin",
+    url: "https://carnegiescience.edu/news/remembering-vera-rubin",
+    publisher: "Carnegie Science",
+    note: "Carnegie recollection of the restroom barrier at Palomar.",
+  },
+];
+
+const observatoryReferences = [
+  {
+    label: "Rubin Observatory history",
+    url: "https://rubinobservatory.org/about/history",
+    publisher: "Rubin Observatory",
+    note: "The observatory was renamed in 2019.",
+  },
+  {
+    label: "U.S. Mint 2025 Vera Rubin quarter release",
+    url: "https://www.usmint.gov/news/press-releases/united-states-mint-begins-shipping-2025-american-women-quarters-honoring-dr-vera-rubin-on-june-2",
+    publisher: "United States Mint",
+    note: "Quarter release began in June 2025.",
+  },
+  {
+    label: "NSF first imagery from Rubin Observatory",
+    url: "https://www.nsf.gov/news/first-imagery-nsf-doe-vera-c-rubin-observatory",
+    publisher: "U.S. National Science Foundation",
+    note: "First imagery released on June 23, 2025.",
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "The Dark Matter Archive",
+    description:
+      "A cited Vera Rubin retrospective about galaxy rotation, dark matter, and access barriers in science.",
+    about: {
+      "@type": "Person",
+      name: "Vera Rubin",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Vera Rubin",
+    description:
+      "American astronomer whose work gave strong observational support for dark matter.",
+  },
+];
+---
+
+<Page
+  title="The Dark Matter Archive"
+  description="A cited Vera Rubin retrospective about galaxy rotation, dark matter, and access barriers in science."
+  image={portrait.src}
+  structuredData={structuredData}
+>
+  <section class="hero">
+    <div class="container-wide hero__grid">
+      <div class="hero__text flow">
+        <span class="eyebrow">A Vera Rubin retrospective</span>
+        <h1>Vera Rubin changed what a galaxy could mean.</h1>
+        <p class="lead">
+          She measured how galaxies move. The numbers did not match the visible light.
+        </p>
+        <p>Her work pushed dark matter from a weak idea toward a central one.</p>
+        <p>This archive tracks the science, the instruments, and the barriers she faced.</p>
+
+        <div class="hero__meta">
+          <div class="stat">
+            <span class="stat__value">67</span>
+            <span class="stat__label">H II regions measured in M31 in the 1970 paper</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">21</span>
+            <span class="stat__label">Sc galaxies in the 1980 survey</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">10:1</span>
+            <span class="stat__label">Archive dark to light ratio shown in the SVG bar</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero__media figure-shell">
+        <Image
+          src={portrait}
+          alt="Vera Rubin in an orange jacket, smiling toward the camera."
+          width={860}
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+        />
+        <figcaption class="figure-note">
+          Vera Rubin portrait. Source: Wikimedia Commons. Public domain in the United States. NASA
+          source record.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <Citation
+        heading="Source group"
+        references={introReferences}
+      />
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What the archive holds</span>
+        <h2>Three linked records</h2>
+        <p>The life story matters. The instrument matters. The data pattern matters.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Training and early work</h3>
+          <p>Rubin moved from Vassar to Cornell, then to Georgetown.</p>
+          <p>Her early work already challenged accepted views of galaxy structure.</p>
+        </article>
+
+        <article class="card">
+          <h3>Access and exclusion</h3>
+          <p>She worked in places that often blocked women.</p>
+          <p>Palomar and the Cosmos Club became part of that record.</p>
+        </article>
+
+        <article class="card">
+          <h3>Rotation curves and dark halos</h3>
+          <p>Rubin and Kent Ford measured motion far into faint outer disks.</p>
+          <p>The curves stayed high where light alone predicted a drop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container archive-grid">
+      <div class="flow">
+        <div class="section-head">
+          <span class="eyebrow">A scientific turn</span>
+          <h2>One curve changed the question.</h2>
+          <p>In 1970 Rubin and Ford published spectra for 67 H II regions in M31.</p>
+          <p>The survey covered 3 to 24 kiloparsecs from the nucleus.</p>
+          <p>They reported a maximum circular velocity of 270 ± 10 km/s.</p>
+          <p>The mass kept rising out to the last measured region.</p>
+        </div>
+
+        <SpectrometerChart
+          variant="curve"
+          title="Archive curve diagram"
+          caption="This SVG is an archive diagram. It compares a falling light-only expectation with the flatter observed pattern."
+        />
+
+        <SpectrometerChart
+          variant="ratio"
+          title="Archive dark to light ratio"
+          ratio={10}
+          caption="This bar fixes the archive ratio at ten dark units for one light unit. Carnegie describes spiral halos as carrying about five to ten times the luminous mass."
+        />
+
+        <Citation
+          heading="Source group"
+          references={[
+            {
+              label: "Rubin and Ford 1970 ADS abstract",
+              url: "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract",
+              publisher: "SAO/NASA ADS",
+              note: "67 H II regions, 3 to 24 kpc, and 270 ± 10 km/s maximum circular velocity.",
+            },
+            {
+              label: "Rubin, Ford, and Thonnard 1980 ADS abstract",
+              url: "https://ui.adsabs.harvard.edu/abs/1980ApJ...238..471R/abstract",
+              publisher: "SAO/NASA ADS",
+              note: "21 Sc galaxies and no falling rotation curves.",
+            },
+            {
+              label: "Carnegie Science: Vera Rubin and women in STEM",
+              url: "https://carnegiescience.edu/vera-rubin-opening-doors-dark-matter-and-women-stem",
+              publisher: "Carnegie Science",
+              note: "Spectrometer efficiency improved by over a factor of ten.",
+            },
+          ]}
+        />
+      </div>
+
+      <aside class="quote-panel flow">
+        <span class="eyebrow">Why the instrument mattered</span>
+        <h3>Kent Ford's spectrometer opened faint outer regions.</h3>
+        <p>
+          Carnegie says the image tube spectrometer improved detector efficiency by over a factor of
+          ten.
+        </p>
+        <p>That gain made harder galaxy surveys possible.</p>
+        <p>The archive treats the instrument as part of the discovery.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Institutional barriers</span>
+        <h2>The science came with blocked doors.</h2>
+        <p>Rubin entered a field where many institutions still excluded women.</p>
+        <p>The record is not background. It shaped the work.</p>
+      </div>
+
+      <div class="timeline">
+        <ul class="timeline-list">
+          <li>
+            In 1963 she became the first woman allowed to observe in her own right at Palomar.
+          </li>
+          <li>She later criticized the Cosmos Club for excluding women.</li>
+          <li>
+            Carnegie also preserved the famous Palomar restroom story in its later remembrance.
+          </li>
+        </ul>
+      </div>
+
+      <Citation
+        heading="Source group"
+        references={barrierReferences}
+      />
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Browse the archive</span>
+        <h2>Biography pages and data logs</h2>
+        <p>Each page keeps its own source list. Each page avoids client-side scripts.</p>
+      </div>
+
+      <div class="card-grid">
+        {
+          biographyEntries.map((entry) => (
+            <article class="link-card">
+              <span class="tag">Biography</span>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.summary || entry.data.description}</p>
+              <a href={`/biography/${entry.id}/`}>Read entry</a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div
+        class="card-grid"
+        style="margin-top: var(--space-5);"
+      >
+        {
+          dataEntries.map((entry) => (
+            <article class="link-card">
+              <span class="tag">Data log</span>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.summary || entry.data.description}</p>
+              <a href={`/data/${entry.id}/`}>Read log</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container archive-grid">
+      <div class="flow">
+        <div class="section-head">
+          <span class="eyebrow">Legacy</span>
+          <h2>Rubin's name now marks a public scientific future.</h2>
+          <p>The observatory that bears her name was officially renamed in 2019.</p>
+          <p>Its first public imagery arrived in June 2025.</p>
+          <p>The U.S. Mint also began shipping the Vera Rubin quarter in June 2025.</p>
+        </div>
+
+        <Citation
+          heading="Source group"
+          references={observatoryReferences}
+        />
+      </div>
+
+      <aside class="notice flow">
+        <h3>Author context</h3>
+        <p>
+          This archive was built by {site.author.name}.
+        </p>
+        <p>The role line stays visible to signal technical authorship and source care.</p>
+        <p>
+          <a href={site.author.github}>GitHub</a> · <a href={site.author.linkedin}>LinkedIn</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,17 @@
+label: Citation block
+icon: link
+description: Visible source list for a claim group or figure.
+value:
+  _component: archive/citation
+  heading: Sources
+  references: []
+preview:
+  text:
+    - Citation block
+  icon: link
+picker_preview:
+  text: Citation block
+  subtext: Visible source list for a claim group or figure.
+  icon: link
+_inputs_from_glob:
+  - /src/components/archive/citation/citation.cloudcannon.inputs.yml

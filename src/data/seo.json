@@ -1,8 +1,14 @@
 {
-  "name": "Astro Component Starter",
-  "url": "https://example.com",
-  "description": "",
-  "logoSource": "/images/logo.svg",
-  "titleFormat": "{title} | Astro Component Starter",
-  "twitterHandle": "@yourusername"
+  "name": "The Dark Matter Archive",
+  "url": "https://dark-matter-archive.example",
+  "description": "A cited Vera Rubin retrospective about galaxy rotation, dark matter, and access barriers in science.",
+  "logoSource": "/favicon.svg",
+  "titleFormat": "{title} | The Dark Matter Archive",
+  "twitterHandle": "",
+  "author": {
+    "name": "bkusuma",
+    "role": "Data Scientist | Marketer | Mathematician | Musician",
+    "github": "https://github.com/bkusuma",
+    "linkedin": "https://www.linkedin.com/in/bkusuma/"
+  }
 }

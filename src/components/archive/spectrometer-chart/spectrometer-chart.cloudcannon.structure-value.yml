@@ -1,0 +1,21 @@
+label: Spectrometer chart
+icon: chart
+description: SVG chart for rotation curves or the archive ratio bar.
+value:
+  _component: archive/spectrometer-chart
+  variant: curve
+  title: Chart
+  caption: ""
+  ratio: 10
+  points: []
+  expectedPoints: []
+preview:
+  text:
+    - Spectrometer chart
+  icon: chart
+picker_preview:
+  text: Spectrometer chart
+  subtext: SVG chart for rotation curves or the archive ratio bar.
+  icon: chart
+_inputs_from_glob:
+  - /src/components/archive/spectrometer-chart/spectrometer-chart.cloudcannon.inputs.yml

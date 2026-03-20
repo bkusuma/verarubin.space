@@ -1,0 +1,56 @@
+---
+import Page from "@layouts/Page.astro";
+import catalog from "@data/sourceCatalog.json";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Archive sources",
+    description: "The source catalog used across The Dark Matter Archive.",
+  },
+];
+---
+
+<Page
+  title="Sources"
+  description="The source catalog used across The Dark Matter Archive."
+  structuredData={structuredData}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Source catalog</span>
+        <h1>Primary and official sources</h1>
+        <p class="lead">The archive favors official records, paper abstracts, and license pages.</p>
+        <p>Each grouped item below is also used across the site.</p>
+      </div>
+
+      <div class="flow">
+        {
+          catalog.groups.map((group) => (
+            <section class="source-group">
+              <h2>{group.heading}</h2>
+              <ol class="citation__list">
+                {group.items.map((item) => (
+                  <li>
+                    <cite>
+                      <a
+                        href={item.url}
+                        rel="noreferrer"
+                      >
+                        {item.label}
+                      </a>
+                    </cite>
+                    {item.publisher && <> · {item.publisher}</>}
+                    {item.note && <> · {item.note}</>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Page>

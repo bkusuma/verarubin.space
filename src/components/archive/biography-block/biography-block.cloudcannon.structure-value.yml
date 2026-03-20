@@ -1,0 +1,22 @@
+label: Biography block
+icon: article
+description: Hero block for a biography entry.
+value:
+  _component: archive/biography-block
+  title: Biography entry
+  summary: ""
+  keyFacts: []
+  heroAlt: ""
+  heroCitation: ""
+  heroLicense: ""
+  references: []
+preview:
+  text:
+    - Biography block
+  icon: article
+picker_preview:
+  text: Biography block
+  subtext: Hero block for a biography entry.
+  icon: article
+_inputs_from_glob:
+  - /src/components/archive/biography-block/biography-block.cloudcannon.inputs.yml

@@ -1,20 +1,15 @@
 label: Footer
 icon: footer
-description: "Footer block with logo, links, and legal information."
+description: Site footer with archive links and author links.
 value:
   _component: navigation/footer
-  logoSource: ""
-  logoAlt: "Logo"
-  links: []
-  socials: []
-  footerText: ""
 preview:
   text:
     - Footer
   icon: footer
 picker_preview:
   text: Footer
-  subtext: "Footer block with logo, links, and legal information."
+  subtext: Site footer with archive links and author links.
   icon: footer
 _inputs_from_glob:
   - /src/components/navigation/footer/footer.cloudcannon.inputs.yml

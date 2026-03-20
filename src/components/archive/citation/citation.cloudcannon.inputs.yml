@@ -1,0 +1,4 @@
+heading:
+  type: text
+references:
+  type: array

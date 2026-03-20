@@ -1,0 +1,116 @@
+---
+import Citation from "@components/archive/citation/Citation.astro";
+import SpectrometerChart from "@components/archive/spectrometer-chart/SpectrometerChart.astro";
+import DataLayout from "@layouts/DataLayout.astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("data_logs");
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"data_logs">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const chartPoints = entry.data.spectrometer_readings.map((item, index, arr) => {
+  const maxRadius = Math.max(...arr.map((reading) => reading.radius_kpc), 1);
+  const maxVelocity = Math.max(...arr.map((reading) => reading.velocity_kms), 1);
+
+  return {
+    radius: Number(((item.radius_kpc / maxRadius) * 100).toFixed(2)),
+    velocity: Number(((item.velocity_kms / maxVelocity) * 100).toFixed(2)),
+  };
+});
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: entry.data.title,
+    description: entry.data.description,
+    creator: {
+      "@type": "Person",
+      name: "Vera Rubin",
+    },
+    variableMeasured: entry.data.key_metrics.map((item) => item.label),
+  },
+];
+---
+
+<DataLayout
+  entry={entry}
+  image={entry.data.figure_image?.src}
+  structuredData={structuredData}
+>
+  {
+    entry.data.figure_image && (
+      <figure class="entry-figure">
+        <img
+          src={entry.data.figure_image.src}
+          width={entry.data.figure_image.width}
+          height={entry.data.figure_image.height}
+          alt={entry.data.figure_alt}
+          loading="eager"
+        />
+        <figcaption class="figure-note">
+          {entry.data.figure_citation}
+          {entry.data.figure_citation && entry.data.figure_license ? " · " : ""}
+          {entry.data.figure_license}
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <Content />
+
+  {
+    chartPoints.length > 1 && (
+      <SpectrometerChart
+        variant="curve"
+        title="Editable archive plot"
+        points={chartPoints}
+        caption="This chart normalizes the stored readings so editors can change values without breaking the layout."
+      />
+    )
+  }
+
+  <div class="chart-shell">
+    <h2>Stored readings</h2>
+    <table class="archive-table">
+      <thead>
+        <tr>
+          <th scope="col">Label</th>
+          <th scope="col">Radius (kpc)</th>
+          <th scope="col">Velocity (km/s)</th>
+          <th scope="col">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          entry.data.spectrometer_readings.map((item) => (
+            <tr>
+              <th scope="row">{item.label}</th>
+              <td>{item.radius_kpc}</td>
+              <td>{item.velocity_kms}</td>
+              <td>{item.note}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <Citation
+    heading="Figure and claim notes"
+    references={entry.data.references}
+  />
+</DataLayout>

@@ -1,0 +1,47 @@
+---
+import Page from "@layouts/Page.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("biography")).sort((a, b) => a.data.order - b.data.order);
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Vera Rubin biography archive",
+    description: "A set of cited biography entries about Vera Rubin.",
+  },
+];
+---
+
+<Page
+  title="Biography"
+  description="A set of cited biography entries about Vera Rubin."
+  structuredData={structuredData}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Biography archive</span>
+        <h1>Life, training, and barriers</h1>
+        <p class="lead">
+          These entries follow Rubin's path through study, work, and access struggles.
+        </p>
+        <p>Each page keeps a visible source list.</p>
+      </div>
+
+      <div class="card-grid">
+        {
+          entries.map((entry) => (
+            <article class="link-card">
+              <span class="tag">{entry.data.date.getFullYear()}</span>
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.summary || entry.data.description}</p>
+              <a href={`/biography/${entry.id}/`}>Open entry</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Page>

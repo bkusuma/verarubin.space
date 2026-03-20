@@ -1,0 +1,41 @@
+---
+export interface Reference {
+  label: string;
+  url: string;
+  publisher?: string;
+  note?: string;
+  license?: string;
+}
+
+export interface Props {
+  heading?: string;
+  references?: Reference[];
+}
+
+const { heading = "Sources", references = [] } = Astro.props;
+---
+
+{
+  references.length > 0 && (
+    <section class="citation">
+      <div class="citation__heading">{heading}</div>
+      <ol class="citation__list">
+        {references.map((item) => (
+          <li>
+            <cite>
+              <a
+                href={item.url}
+                rel="noreferrer"
+              >
+                {item.label}
+              </a>
+            </cite>
+            {item.publisher && <> · {item.publisher}</>}
+            {item.note && <> · {item.note}</>}
+            {item.license && <span class="citation__license"> · {item.license}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}

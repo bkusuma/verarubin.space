@@ -1,11 +1,11 @@
 {
-  "name": "astro-component-starter",
+  "name": "dark-matter-archive",
   "type": "module",
   "version": "1.0.0",
-  "description": "A modern design system built with Astro, featuring design tokens, components, and comprehensive documentation",
-  "keywords": ["design-system", "astro", "components", "css", "design-tokens"],
-  "author": "Your Name",
-  "license": "MIT",
+  "description": "A high-performance Vera Rubin archive built on the CloudCannon Astro Component Starter",
+  "keywords": ["astro", "cloudcannon", "vera-rubin", "dark-matter", "historical-archive"],
+  "author": "bkusuma",
+  "license": "MPL-2.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -70,7 +70,7 @@
     "yaml-eslint-parser": "^2.0.0"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=22.0.0"
   },
   "optionalDependencies": {
     "@img/sharp-linux-x64": "^0.34.5",

@@ -1,0 +1,14 @@
+title:
+  type: text
+summary:
+  type: textarea
+keyFacts:
+  type: array
+heroAlt:
+  type: text
+heroCitation:
+  type: text
+heroLicense:
+  type: text
+references:
+  type: array

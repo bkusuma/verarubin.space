@@ -1,33 +1,28 @@
 {
-  "logoSource": "/images/logo.svg",
-  "logoAlt": "Logo",
+  "brand": "The Dark Matter Archive",
+  "footerText": "Archive copy and code by bkusuma. New development released under MPL 2.0.",
   "links": [
     {
-      "name": "Home",
-      "path": "/"
+      "name": "Biography",
+      "path": "/biography/"
     },
     {
-      "name": "Why",
-      "path": "/why/"
+      "name": "Data Logs",
+      "path": "/data/"
     },
     {
-      "name": "Blog",
-      "path": "/blog/"
+      "name": "Sources",
+      "path": "/sources/"
     }
   ],
   "socials": [
     {
-      "icon": "social/github",
-      "link": "https://github.com"
+      "name": "GitHub",
+      "link": "https://github.com/bkusuma"
     },
     {
-      "icon": "social/x",
-      "link": "https://twitter.com"
-    },
-    {
-      "icon": "social/linkedin",
-      "link": "https://linkedin.com"
+      "name": "LinkedIn",
+      "link": "https://www.linkedin.com/in/bkusuma/"
     }
-  ],
-  "footerText": "© 2026 All rights reserved."
+  ]
 }

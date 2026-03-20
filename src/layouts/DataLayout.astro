@@ -1,0 +1,87 @@
+---
+import Citation from "@components/archive/citation/Citation.astro";
+import Page from "@layouts/Page.astro";
+import type { CollectionEntry } from "astro:content";
+
+export interface Props {
+  entry: CollectionEntry<"data_logs">;
+  image?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const { entry, image, structuredData } = Astro.props;
+const {
+  title,
+  description,
+  summary,
+  galaxy_name,
+  distance_ly,
+  light_matter_ratio,
+  instrument_used,
+  key_metrics,
+  references,
+} = entry.data;
+---
+
+<Page
+  title={title}
+  description={description}
+  image={image}
+  structuredData={structuredData}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Data log</span>
+        <h1>{title}</h1>
+        <p class="lead">{summary || description}</p>
+      </div>
+      <div class="data-kpis">
+        <div class="metric">
+          <span class="metric__value">{galaxy_name || "Archive record"}</span>
+          <span class="metric__label">Target</span>
+        </div>
+        <div class="metric">
+          <span class="metric__value">
+            {distance_ly ? `${distance_ly.toLocaleString()} ly` : "—"}
+          </span>
+          <span class="metric__label">Distance from Earth</span>
+        </div>
+        <div class="metric">
+          <span class="metric__value">{light_matter_ratio}:1</span>
+          <span class="metric__label">Dark to light ratio used in the archive diagram</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container entry-grid">
+      <article class="archive-shell prose">
+        <slot />
+      </article>
+
+      <aside class="entry-sidebar">
+        <div class="entry-shell">
+          <span class="entry-kicker">Instrument</span>
+          <h2 class="entry-title">{instrument_used || "Not listed"}</h2>
+          <ul class="entry-meta-list">
+            {
+              key_metrics.map((item) => (
+                <li>
+                  <strong>{item.label}:</strong> {item.value}
+                  {item.note && <div class="meta-note">{item.note}</div>}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <Citation
+          heading="Citations"
+          references={references}
+        />
+      </aside>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,222 @@
+---
+export interface Point {
+  radius: number;
+  velocity: number;
+}
+
+export interface Props {
+  variant?: "curve" | "ratio";
+  title?: string;
+  caption?: string;
+  ratio?: number;
+  points?: Point[];
+  expectedPoints?: Point[];
+}
+
+const {
+  variant = "curve",
+  title = "",
+  caption = "",
+  ratio = 10,
+  points = [
+    { radius: 0, velocity: 0 },
+    { radius: 12, velocity: 58 },
+    { radius: 26, velocity: 84 },
+    { radius: 40, velocity: 92 },
+    { radius: 60, velocity: 94 },
+    { radius: 80, velocity: 94 },
+    { radius: 100, velocity: 94 },
+  ],
+  expectedPoints = [
+    { radius: 0, velocity: 0 },
+    { radius: 14, velocity: 72 },
+    { radius: 28, velocity: 62 },
+    { radius: 42, velocity: 49 },
+    { radius: 58, velocity: 38 },
+    { radius: 76, velocity: 27 },
+    { radius: 100, velocity: 18 },
+  ],
+} = Astro.props;
+
+const totalUnits = ratio + 1;
+const darkWidth = 1000 * (ratio / totalUnits);
+const lightWidth = 1000 - darkWidth;
+
+const toPolyline = (items: Point[]) => {
+  return items
+    .map((point) => {
+      const x = 90 + point.radius * 8.2;
+      const y = 470 - point.velocity * 3.8;
+
+      return `${x},${y}`;
+    })
+    .join(" ");
+};
+---
+
+<figure class="chart-shell">
+  {
+    title && (
+      <div class="section-head">
+        <h2>{title}</h2>
+      </div>
+    )
+  }
+
+  {
+    variant === "curve" ? (
+      <svg
+        viewBox="0 0 1000 560"
+        role="img"
+        aria-labelledby="curve-title curve-desc"
+      >
+        <title id="curve-title">Archive rotation curve diagram</title>
+        <desc id="curve-desc">
+          A comparison of a falling expected curve and a flatter observed curve.
+        </desc>
+
+        <line
+          x1="90"
+          y1="470"
+          x2="920"
+          y2="470"
+          stroke="rgb(255 255 255 / 24%)"
+          stroke-width="2"
+        />
+        <line
+          x1="90"
+          y1="470"
+          x2="90"
+          y2="70"
+          stroke="rgb(255 255 255 / 24%)"
+          stroke-width="2"
+        />
+
+        <text
+          x="920"
+          y="505"
+          fill="var(--muted)"
+          font-size="22"
+          text-anchor="end"
+          style="font-family: var(--body-font); font-weight: 500;"
+        >
+          radius
+        </text>
+        <text
+          x="40"
+          y="90"
+          fill="var(--muted)"
+          font-size="22"
+          transform="rotate(-90 40 90)"
+          style="font-family: var(--body-font); font-weight: 500;"
+        >
+          speed
+        </text>
+
+        <polyline
+          class="chart-line--expected"
+          points={toPolyline(expectedPoints)}
+          fill="none"
+          stroke="oklch(1 0 0 / 20%)"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <polyline
+          class="chart-line"
+          points={toPolyline(points)}
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <text
+          x="635"
+          y="180"
+          fill="var(--text)"
+          font-size="22"
+          style="font-family: var(--display-font); font-weight: 700;"
+        >
+          observed curve
+        </text>
+        <text
+          x="628"
+          y="330"
+          fill="var(--soft)"
+          font-size="22"
+          style="font-family: var(--display-font); font-weight: 500;"
+        >
+          expected from visible matter
+        </text>
+      </svg>
+    ) : (
+      <svg
+        viewBox="0 0 1000 230"
+        role="img"
+        aria-labelledby="ratio-title ratio-desc"
+      >
+        <title id="ratio-title">Dark to light matter ratio diagram</title>
+        <desc id="ratio-desc">A bar that shows ten dark units for each one light unit.</desc>
+
+        <rect
+          x="0"
+          y="70"
+          width="1000"
+          height="70"
+          rx="20"
+          fill="oklch(1 0 0 / 6%)"
+        />
+        <rect
+          class="ratio-segment"
+          x="0"
+          y="70"
+          width={darkWidth}
+          height="70"
+          rx="20"
+          fill="var(--accent)"
+        />
+        <rect
+          class="ratio-segment"
+          x={darkWidth}
+          y="70"
+          width={lightWidth}
+          height="70"
+          rx="20"
+          fill="var(--text)"
+        />
+        <text
+          x="26"
+          y="55"
+          fill="var(--text)"
+          font-size="22"
+          style="font-family: var(--body-font); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;"
+        >
+          dark matter
+        </text>
+        <text
+          x="980"
+          y="55"
+          fill="var(--text)"
+          font-size="22"
+          text-anchor="end"
+          style="font-family: var(--body-font); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;"
+        >
+          light matter
+        </text>
+        <text
+          x="26"
+          y="195"
+          fill="var(--accent-soft)"
+          font-size="28"
+          style="font-family: var(--display-font); font-weight: 700;"
+        >
+          {ratio}:1 archive ratio
+        </text>
+      </svg>
+    )
+  }
+
+  {caption && <figcaption class="chart-caption">{caption}</figcaption>}
+</figure>

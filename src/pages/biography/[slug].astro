@@ -1,0 +1,65 @@
+---
+import BiographyBlock from "@components/archive/biography-block/BiographyBlock.astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+import Page from "@layouts/Page.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("biography");
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"biography">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.date.toISOString(),
+    author: {
+      "@type": "Person",
+      name: "bkusuma",
+    },
+    about: {
+      "@type": "Person",
+      name: "Vera Rubin",
+    },
+  },
+];
+---
+
+<Page
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.hero_image?.src}
+  structuredData={structuredData}
+>
+  <section class="page-header">
+    <div class="container">
+      <BiographyBlock
+        title={entry.data.title}
+        date={entry.data.date}
+        summary={entry.data.summary}
+        keyFacts={entry.data.key_facts}
+        heroImage={entry.data.hero_image}
+        heroAlt={entry.data.hero_alt}
+        heroCitation={entry.data.hero_citation}
+        heroLicense={entry.data.hero_license}
+        references={entry.data.references}
+      >
+        <Content />
+      </BiographyBlock>
+    </div>
+  </section>
+</Page>

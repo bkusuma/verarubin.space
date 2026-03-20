@@ -1,108 +1,69 @@
-import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 
-const contentBlockSchema = z.object({ _component: z.string() }).passthrough();
-
-const pageSchema = z.object({
-  title: z.string(),
-  description: z.string().optional(),
-  keywords: z.array(z.string()).optional(),
-  image: z.string().optional(),
-  canonical: z.string().optional(),
-  pageSections: z.array(contentBlockSchema),
+const referenceSchema = z.object({
+  label: z.string().default("Source"),
+  url: z.string().url(),
+  publisher: z.string().default(""),
+  note: z.string().default(""),
+  license: z.string().default(""),
 });
 
-const docsPageSchema = z.object({
-  title: z.string(),
-  contentSections: z.array(contentBlockSchema),
+const keyMetricSchema = z.object({
+  label: z.string().default("Metric"),
+  value: z.string().default(""),
+  note: z.string().default(""),
 });
 
-const docsComponentSchema = z.object({
-  title: z.string().optional(),
-  name: z.string().optional(),
-  order: z.number().optional(),
-  overview: z.string().optional(),
-  spacing: z.string().optional().nullable(),
-  component: z.string().optional(),
-  component_path: z.string().optional(),
-  blocks: z
-    .union([z.record(z.string(), z.any()), z.array(z.record(z.string(), z.any()))])
-    .optional(),
-  slots: z
-    .array(
-      z.object({
-        title: z.string(),
-        description: z.string().optional(),
-        fallback_for: z.string().optional().nullable(),
-        child_component: z
-          .object({
-            name: z.string(),
-            props: z.array(z.string()).optional(),
-          })
-          .optional()
-          .nullable(),
-      })
-    )
-    .optional(),
-  examples: z
-    .union([
-      z.array(
-        z.object({
-          title: z.string().optional(),
-          slugs: z.array(z.string()),
-        })
-      ),
-      z.null(),
-    ])
-    .optional()
-    .transform((val) => {
-      if (!val) return [];
+const readingSchema = z.object({
+  label: z.string().default("Reading"),
+  radius_kpc: z.number().default(0),
+  velocity_kms: z.number().default(0),
+  note: z.string().default(""),
+});
 
-      return val.map((example) => ({
-        title:
-          example.title ||
-          (example.slugs?.[0]
-            ? example.slugs[0].replace(/-/g, " ").charAt(0).toUpperCase() +
-              example.slugs[0].replace(/-/g, " ").slice(1)
-            : "Example"),
-        slugs: example.slugs,
-        size: example.size ?? "md",
-      }));
+const biographyCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/biography" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().default(""),
+      date: z.coerce.date(),
+      order: z.number().default(100),
+      summary: z.string().default(""),
+      key_facts: z.array(z.string()).default([]),
+      hero_image: image().optional(),
+      hero_alt: z.string().default(""),
+      hero_citation: z.string().default(""),
+      hero_license: z.string().default(""),
+      references: z.array(referenceSchema).default([]),
     }),
 });
 
-const pagesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: pageSchema,
-});
-
-const docsPagesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/component-docs/content/pages" }),
-  schema: docsPageSchema,
-});
-
-const docsComponentsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/component-docs/content/components" }),
-  schema: docsComponentSchema,
-});
-
-const blogPostSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  date: z.coerce.date(),
-  author: z.string().default("Anonymous"),
-  image: z.string().optional(),
-  tags: z.array(z.string()).default([]),
-});
-
-const blogCollection = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog" }),
-  schema: blogPostSchema,
+const dataLogsCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/data_logs" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().default(""),
+      date: z.coerce.date(),
+      order: z.number().default(100),
+      galaxy_name: z.string().default(""),
+      distance_ly: z.number().default(0),
+      light_matter_ratio: z.number().default(10),
+      instrument_used: z.string().default(""),
+      summary: z.string().default(""),
+      figure_image: image().optional(),
+      figure_alt: z.string().default(""),
+      figure_citation: z.string().default(""),
+      figure_license: z.string().default(""),
+      key_metrics: z.array(keyMetricSchema).default([]),
+      spectrometer_readings: z.array(readingSchema).default([]),
+      references: z.array(referenceSchema).default([]),
+    }),
 });
 
 export const collections = {
-  pages: pagesCollection,
-  "docs-pages": docsPagesCollection,
-  "docs-components": docsComponentsCollection,
-  blog: blogCollection,
+  biography: biographyCollection,
+  data_logs: dataLogsCollection,
 };

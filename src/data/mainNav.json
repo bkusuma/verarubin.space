@@ -1,33 +1,22 @@
 {
-  "logoSource": "/images/logo.svg",
-  "logoAlt": "Logo",
+  "brand": "The Dark Matter Archive",
+  "tagline": "A Vera Rubin retrospective",
   "navData": [
     {
       "name": "Home",
-      "path": "/",
-      "children": []
+      "path": "/"
     },
     {
-      "name": "Why",
-      "path": "/why/",
-      "children": []
+      "name": "Biography",
+      "path": "/biography/"
     },
     {
-      "name": "Blog",
-      "path": "/blog/",
-      "children": []
-    }
-  ],
-  "buttonSections": [
+      "name": "Data Logs",
+      "path": "/data/"
+    },
     {
-      "_component": "building-blocks/core-elements/button",
-      "text": "Search",
-      "hideText": true,
-      "link": "/search/",
-      "iconName": "magnifying-glass",
-      "iconPosition": "before",
-      "variant": "ghost",
-      "size": "lg"
+      "name": "Sources",
+      "path": "/sources/"
     }
   ]
 }

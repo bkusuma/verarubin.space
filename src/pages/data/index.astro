@@ -1,0 +1,47 @@
+---
+import Page from "@layouts/Page.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("data_logs")).sort((a, b) => a.data.order - b.data.order);
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Data logs",
+    description: "Archive records for Vera Rubin's galaxy rotation work and instruments.",
+  },
+];
+---
+
+<Page
+  title="Data Logs"
+  description="Archive records for Vera Rubin's galaxy rotation work and instruments."
+  structuredData={structuredData}
+>
+  <section class="page-header">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Data logs</span>
+        <h1>Curves, surveys, and instruments</h1>
+        <p class="lead">
+          These logs keep the science visible without pretending to be a live lab notebook.
+        </p>
+        <p>They render from editable Astro content collections.</p>
+      </div>
+
+      <div class="card-grid">
+        {
+          entries.map((entry) => (
+            <article class="link-card">
+              <span class="tag">{entry.data.galaxy_name || "Instrument"}</span>
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.summary || entry.data.description}</p>
+              <a href={`/data/${entry.id}/`}>Open log</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Page>

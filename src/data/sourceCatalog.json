@@ -1,0 +1,102 @@
+{
+  "groups": [
+    {
+      "heading": "Biographical record",
+      "items": [
+        {
+          "label": "Library of Congress: Vera C. Rubin Papers",
+          "url": "https://findingaids.loc.gov/repositories/19/resources/6107",
+          "publisher": "Library of Congress",
+          "note": "Biographical note, institutions, awards, and Palomar access record."
+        },
+        {
+          "label": "Cornell Astronomy: Alumna\u2019s galactic quest proved existence of dark matter",
+          "url": "https://astro.cornell.edu/news/alumnas-galactic-quest-proved-existence-dark-matter",
+          "publisher": "Cornell University",
+          "note": "Cornell dates and training record."
+        },
+        {
+          "label": "Carnegie Science: Who was Vera Rubin?",
+          "url": "https://carnegiescience.edu/news/remembering-vera",
+          "publisher": "Carnegie Science",
+          "note": "Career summary and later public memory."
+        }
+      ]
+    },
+    {
+      "heading": "Scientific record",
+      "items": [
+        {
+          "label": "Rubin and Ford 1970 ADS abstract",
+          "url": "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract",
+          "publisher": "SAO/NASA ADS",
+          "note": "M31 spectra, 67 H II regions, velocity accuracy, and mass growth to 24 kpc."
+        },
+        {
+          "label": "Rubin, Ford, and Thonnard 1980 ADS abstract",
+          "url": "https://ui.adsabs.harvard.edu/abs/1980ApJ...238..471R/abstract",
+          "publisher": "SAO/NASA ADS",
+          "note": "21 Sc galaxies, common curve shape, and no falling curves."
+        },
+        {
+          "label": "Courteau et al. review on galaxy masses",
+          "url": "https://ned.ipac.caltech.edu/level5/Sept14/Courteau/Courteau3.html",
+          "publisher": "NASA/IPAC Extragalactic Database",
+          "note": "Review context for M31 and extended rotation curves."
+        },
+        {
+          "label": "Rubin Observatory: Who was Vera Rubin?",
+          "url": "https://rubinobservatory.org/about/vera-rubin",
+          "publisher": "NSF-DOE Rubin Observatory",
+          "note": "Official legacy summary and dark matter context."
+        }
+      ]
+    },
+    {
+      "heading": "Public legacy",
+      "items": [
+        {
+          "label": "Rubin Observatory history",
+          "url": "https://rubinobservatory.org/about/history",
+          "publisher": "NSF-DOE Rubin Observatory",
+          "note": "2019 renaming history."
+        },
+        {
+          "label": "U.S. Mint press release for the 2025 Vera Rubin quarter",
+          "url": "https://www.usmint.gov/news/press-releases/united-states-mint-begins-shipping-2025-american-women-quarters-honoring-dr-vera-rubin-on-june-2",
+          "publisher": "United States Mint",
+          "note": "Quarter release and public recognition."
+        },
+        {
+          "label": "NSF first imagery from Rubin Observatory",
+          "url": "https://www.nsf.gov/news/first-imagery-nsf-doe-vera-c-rubin-observatory",
+          "publisher": "U.S. National Science Foundation",
+          "note": "First imagery released on June 23, 2025."
+        }
+      ]
+    },
+    {
+      "heading": "Image licenses",
+      "items": [
+        {
+          "label": "Wikimedia Commons: Vera Rubin (cropped)",
+          "url": "https://commons.wikimedia.org/wiki/File:Vera_Rubin_(cropped).jpg",
+          "publisher": "Wikimedia Commons",
+          "note": "Public domain in the United States. Source credited to NASA."
+        },
+        {
+          "label": "Wikimedia Commons: Vera Rubin using Kitt Peak National Observatory's 36-inch telescope",
+          "url": "https://commons.wikimedia.org/wiki/File:Vera_Rubin_using_Kitt_Peak_National_Observatory%27s_36-inch_telescope.jpg",
+          "publisher": "Wikimedia Commons",
+          "note": "CC BY 4.0 with NOIRLab credit line."
+        },
+        {
+          "label": "Rubin Observatory media policy",
+          "url": "https://rubinobservatory.org/gallery/media-policy",
+          "publisher": "Rubin Observatory",
+          "note": "Media license policy for Rubin Observatory assets."
+        }
+      ]
+    }
+  ]
+}

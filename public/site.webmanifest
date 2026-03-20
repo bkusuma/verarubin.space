@@ -1,0 +1,16 @@
+{
+  "name": "The Dark Matter Archive",
+  "short_name": "Dark Matter Archive",
+  "description": "A cited Vera Rubin retrospective built with Astro and CloudCannon.",
+  "background_color": "#020205",
+  "theme_color": "#020205",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

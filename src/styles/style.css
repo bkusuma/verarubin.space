@@ -12,6 +12,18 @@
   --accent: oklch(70% 0.18 45deg);
   --accent-soft: oklch(80% 0.12 45deg);
   --success: oklch(85% 0.15 150deg);
+
+  /* Semantic mappings for generic building blocks */
+  --color-bg: var(--bg);
+  --color-bg-surface: var(--surface);
+  --color-bg-accent: var(--surface-2);
+  --color-bg-highlight: oklch(70% 0.18 45deg / 15%);
+  --color-brand: var(--accent);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--muted);
+
   --shadow: 0 20px 60px rgb(0 0 0 / 38%);
   --radius-sm: 0.55rem;
   --radius-md: 0.95rem;
@@ -839,7 +851,7 @@ hr {
   }
 
   .site-nav__mobile details {
-    background: rgb(255 255 255 / 3%);
+    background: oklch(100% 0 0deg / 3%);
     border: 1px solid var(--line);
     border-radius: 999px;
   }

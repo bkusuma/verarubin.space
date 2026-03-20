@@ -363,7 +363,7 @@ strong {
 .card-grid {
   display: grid;
   gap: var(--space-5);
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
 }
 
 .stat,
@@ -805,19 +805,22 @@ hr {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 
   .chart-line,
   .chart-line--expected {
-    animation: none;
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 0 !important;
   }
 
   .ratio-segment {
-    animation: none;
-    transform: scaleX(1);
+    transform: scaleX(1) !important;
   }
 }
 

@@ -42,7 +42,12 @@ const totalUnits = ratio + 1;
 const darkWidth = 1000 * (ratio / totalUnits);
 const lightWidth = 1000 - darkWidth;
 
+const hasPoints = points.length > 0;
+const hasExpected = expectedPoints.length > 0;
+
 const toPolyline = (items: Point[]) => {
+  if (items.length === 0) return "";
+
   return items
     .map((point) => {
       const x = 90 + point.radius * 8.2;
@@ -113,24 +118,28 @@ const toPolyline = (items: Point[]) => {
           speed
         </text>
 
-        <polyline
-          class="chart-line--expected"
-          points={toPolyline(expectedPoints)}
-          fill="none"
-          stroke="oklch(1 0 0 / 20%)"
-          stroke-width="8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <polyline
-          class="chart-line"
-          points={toPolyline(points)}
-          fill="none"
-          stroke="var(--accent)"
-          stroke-width="8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+        {hasExpected && (
+          <polyline
+            class="chart-line--expected"
+            points={toPolyline(expectedPoints)}
+            fill="none"
+            stroke="oklch(100% 0 0deg / 20%)"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        )}
+        {hasPoints && (
+          <polyline
+            class="chart-line"
+            points={toPolyline(points)}
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        )}
 
         <text
           x="635"
